@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: alvi-command-center
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: ALVI_USER
+        sync: false
+      - key: ALVI_PASSWORD
+        sync: false
+      - key: NODE_VERSION
+        value: "22"

@@ -1,0 +1,440 @@
+{
+  "demo": false,
+  "brokers": [
+    {
+      "id": "idmx67s0lrmuqyw",
+      "name": "Mauricio Santos"
+    },
+    {
+      "id": "idmx7kt3qfbqv55",
+      "name": "Edinaldo"
+    },
+    {
+      "id": "idmx7vi8w7xmdch",
+      "name": "Nivia Maria"
+    },
+    {
+      "id": "idmx8yukbms8rl3",
+      "name": "Paulo Cesar"
+    },
+    {
+      "id": "alvi-ativo-vivian",
+      "name": "Vivian"
+    },
+    {
+      "id": "alvi-ativo-matheus-enrique",
+      "name": "Matheus Enrique"
+    },
+    {
+      "id": "alvi-ativo-leila-ramos",
+      "name": "Leila Ramos"
+    },
+    {
+      "id": "alvi-ativo-almir",
+      "name": "Almir"
+    }
+  ],
+  "entries": [
+    {
+      "id": "idmx67tdd7yzd1b",
+      "ref": "FM202586",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "no",
+      "obs": "Ficha já cadastrada no sistema."
+    },
+    {
+      "id": "idmx67tdd7hx7mp",
+      "ref": "FM202584",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx67tdd75ag7x",
+      "ref": "FM202583",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "no",
+      "obs": "Ficha já cadastrada no sistema."
+    },
+    {
+      "id": "idmx67tdd7ldnzs",
+      "ref": "FM202582",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx67tdd7rmuaz",
+      "ref": "FM202579",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx67tdd7y8wvj",
+      "ref": "FM202578",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx67tdd776hff",
+      "ref": "FM202577",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx67tdd72gn87",
+      "ref": "FM202576",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx67tdd7uerok",
+      "ref": "FM202575",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "no",
+      "obs": "Ficha já cadastrada no sistema."
+    },
+    {
+      "id": "idmx67tdd74dhla",
+      "ref": "FM202573",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "no",
+      "obs": "Ficha já cadastrada no sistema."
+    },
+    {
+      "id": "idmx67tdd7yeow6",
+      "ref": "FM202568",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx67tdd7br17i",
+      "ref": "FM202567",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "no",
+      "obs": "Ficha já cadastrada no sistema."
+    },
+    {
+      "id": "idmx67tdd75hjq7",
+      "ref": "FM202566",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx67zx03kpqat",
+      "ref": "FM202587",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "no",
+      "obs": "Ficha já cadastrada no sistema."
+    },
+    {
+      "id": "idmx6aaghjpqtls",
+      "ref": "FM202593",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx6abeemgjw4x",
+      "ref": "FM202592",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "no",
+      "obs": "Imóvel já cadastrado no sistema."
+    },
+    {
+      "id": "idmx6abndjjygec",
+      "ref": "FM202591",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx6abtafnvd4d",
+      "ref": "FM202589",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx7kv4rtt4qua",
+      "ref": "FM202596",
+      "month": "2026-12",
+      "brokerId": "idmx7kt3qfbqv55",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx7kwi9gng5mj",
+      "ref": "FM202595",
+      "month": "2026-12",
+      "brokerId": "idmx7kt3qfbqv55",
+      "status": "no",
+      "obs": "Ficha já cadastrada no sistema. FM199059"
+    },
+    {
+      "id": "idmx7kxjf019qhv",
+      "ref": "FM202594",
+      "month": "2026-12",
+      "brokerId": "idmx7kt3qfbqv55",
+      "status": "no",
+      "obs": "Imóvel sem fotos."
+    },
+    {
+      "id": "idmx7kz4eveks9p",
+      "ref": "FM202590",
+      "month": "2026-12",
+      "brokerId": "idmx7kt3qfbqv55",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx7kzs0ob9e8o",
+      "ref": "FM202588",
+      "month": "2026-12",
+      "brokerId": "idmx7kt3qfbqv55",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx7l2rl0wfdqr",
+      "ref": "FM202581",
+      "month": "2026-12",
+      "brokerId": "idmx7kt3qfbqv55",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx7l3tcl32h48",
+      "ref": "FM202580",
+      "month": "2026-12",
+      "brokerId": "idmx7kt3qfbqv55",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx7l6pb5drhd7",
+      "ref": "FM202574",
+      "month": "2026-12",
+      "brokerId": "idmx7kt3qfbqv55",
+      "status": "no",
+      "obs": "Ficha já cadastrada no sistema e apenas 22 fotos."
+    },
+    {
+      "id": "idmx7l9obyydkby",
+      "ref": "FM202572",
+      "month": "2026-12",
+      "brokerId": "idmx7kt3qfbqv55",
+      "status": "no",
+      "obs": "Imóvel já cadastrado no sistema. FM41320"
+    },
+    {
+      "id": "idmx7lajqm07mpt",
+      "ref": "FM202571",
+      "month": "2026-12",
+      "brokerId": "idmx7kt3qfbqv55",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx7lbem043glf",
+      "ref": "FM202570",
+      "month": "2026-12",
+      "brokerId": "idmx7kt3qfbqv55",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx7u9lh0ukyl2",
+      "ref": "FM202605",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx7ubmks9vxc9",
+      "ref": "FM202601",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx7uf1nkhz0vk",
+      "ref": "FM202600",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx7ugbgi7mfl7",
+      "ref": "FM202599",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx7ugkyydhmcs",
+      "ref": "FM202598",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx7ugs4333g9t",
+      "ref": "FM202597",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx7vik8mf3v0b",
+      "ref": "FM202585",
+      "month": "2026-12",
+      "brokerId": "idmx7vi8w7xmdch",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx7vis3btb48x",
+      "ref": "FM202565",
+      "month": "2026-12",
+      "brokerId": "idmx7vi8w7xmdch",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx8y0vwpuhr1s",
+      "ref": "FM202607",
+      "month": "2026-12",
+      "brokerId": "idmx7vi8w7xmdch",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx8yhm1k76vee",
+      "ref": "FM202606",
+      "month": "2026-12",
+      "brokerId": "idmx7vi8w7xmdch",
+      "status": "no",
+      "obs": "Imóvel sem fotos."
+    },
+    {
+      "id": "idmx8yi1kobr0yg",
+      "ref": "FM202569",
+      "month": "2026-12",
+      "brokerId": "idmx7vi8w7xmdch",
+      "status": "no",
+      "obs": "Imóvel sem fotos."
+    },
+    {
+      "id": "idmx8ypka28dhhb",
+      "ref": "FM202608",
+      "month": "2026-12",
+      "brokerId": "idmx7kt3qfbqv55",
+      "status": "no",
+      "obs": "Imóvel sem fotos."
+    },
+    {
+      "id": "idmx8yq1kre9zqx",
+      "ref": "FM202604",
+      "month": "2026-12",
+      "brokerId": "idmx7kt3qfbqv55",
+      "status": "no",
+      "obs": "Imóvel sem fotos."
+    },
+    {
+      "id": "idmx8yqhv89x0ob",
+      "ref": "FM202603",
+      "month": "2026-12",
+      "brokerId": "idmx7kt3qfbqv55",
+      "status": "no",
+      "obs": "Imóvel sem fotos."
+    },
+    {
+      "id": "idmx8yqyvgtw2le",
+      "ref": "FM202602",
+      "month": "2026-12",
+      "brokerId": "idmx7kt3qfbqv55",
+      "status": "no",
+      "obs": "Imóvel sem fotos."
+    },
+    {
+      "id": "idmx8yuz8pewt4y",
+      "ref": "FM202563",
+      "month": "2026-12",
+      "brokerId": "idmx8yukbms8rl3",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx8yvgsq83ie1",
+      "ref": "FM202564",
+      "month": "2026-12",
+      "brokerId": "idmx8yukbms8rl3",
+      "status": "no",
+      "obs": "Imóvel já cadastrado em nosso sistema."
+    },
+    {
+      "id": "idmx8zod4rcj5av",
+      "ref": "FM202609",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx9101tgrbrav",
+      "ref": "FM202610",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx910a7gsqvu3",
+      "ref": "FM202611",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "ok",
+      "obs": ""
+    },
+    {
+      "id": "idmx92nj92gv9xj",
+      "ref": "FM202612",
+      "month": "2026-12",
+      "brokerId": "idmx67s0lrmuqyw",
+      "status": "no",
+      "obs": "Fotos irregulares."
+    }
+  ],
+  "exportDate": "2026-12-04T14:58:54.276Z"
+}
