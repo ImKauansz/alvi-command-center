@@ -11,9 +11,10 @@
     "test": "node autoRoute.test.mjs && node leadRouting.test.mjs && node leadParser.test.mjs"
   },
   "dependencies": {
+    "lucide-react": "^0.468.0",
+    "pg": "^8.23.1",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "lucide-react": "^0.468.0"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "vite": "^6.0.0"

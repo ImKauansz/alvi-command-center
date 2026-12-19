@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {mergeSnapshots} from './src/sharedMerge.js';
+const snapshot={kind:'alvi-command-center-full-backup',version:15,leads:[],transfers:[],notifications:[],overrides:{},captacoes:{brokers:[],entries:[]}};
+const a={...snapshot,leads:[{id:'a',name:'Teste A'}]};
+const b={...snapshot,leads:[{id:'b',name:'Teste B'}]};
+let merged=mergeSnapshots(snapshot,a,b);
+assert.equal(merged.conflicts.length,0);assert.equal(merged.data.leads.length,2);
+merged=mergeSnapshots(a,{...a,leads:[{id:'a',name:'local'}]},{...a,leads:[{id:'a',name:'remote'}]});
+assert.equal(merged.conflicts.length,1);
+const host='http://127.0.0.1:18379';
+const headers={Authorization:'Basic '+Buffer.from('test:password-test-1234').toString('base64')};
+const env={...process.env,NODE_ENV:'test',ALVI_TEST_MEMORY:'1',PORT:'18379',ALVI_USER:'test',ALVI_PASSWORD:'password-test-1234',ALVI_ORIGIN:host};
+delete env.DATABASE_URL;
+const child=spawn(process.execPath,['server.mjs'],{env,stdio:['ignore','pipe','inherit']});
+try{
+ await Promise.race([once(child.stdout,'data'),once(child,'exit').then(()=>{throw Error('Startup failed')})]);
+ const get=(suffix='')=>fetch(host+'/api/shared'+suffix,{headers});
+ const put=(revision,data,origin=host)=>fetch(host+'/api/shared',{method:'PUT',headers:{...headers,Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({revision,data})});
+ assert.equal((await fetch(host+'/api/shared')).status,401);
+ assert.deepEqual(await (await get()).json(),{revision:0,data:null});
+ assert.equal((await put(0,snapshot,'https://other.example')).status,403);
+ assert.equal((await put(0,{})).status,400);
+ let res=await put(0,a);assert.equal(res.status,200);assert.equal((await res.json()).revision,1);
+ assert.equal((await put(0,b)).status,409);
+ const current=await (await get()).json();assert.equal(current.data.leads[0].id,'a');
+ res=await put(1,{...current.data,leads:[...current.data.leads,...b.leads]});assert.equal(res.status,200);
+ assert.equal((await (await get()).json()).data.leads.length,2);
+ assert.deepEqual(await (await get('?revision=2')).json(),{revision:2,unchanged:true});
+ console.log('API compartilhada: autorização, importação, dois clientes, conflito e leitura incremental OK (memória de teste).');
+}finally{child.kill();await once(child,'exit')}

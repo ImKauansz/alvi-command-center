@@ -1,3 +1,4 @@
+import {hosted,cloudData,useCloud,importShared,downloadCloud} from './sharedClient.js';
 import React,{useState,useEffect,useRef} from 'react';
 import {ShieldCheck,Download,RefreshCw,AlertTriangle,FolderOpen} from 'lucide-react';
 import {validateCaptacoesBackup} from './captacoesBackup.js';
@@ -8,7 +9,7 @@ const SETTINGS='alvi.autobackup.settings.v15';
 const CAP='alvi.captacoes.v12';
 const read=(key,def)=>{try{const value=localStorage.getItem(key);return value===null?def:JSON.parse(value)}catch{return def}};
 const defaultCap={...initialCaptacoes,demo:false};
-export const getFullBackup=()=>({
+export const getFullBackup=()=>hosted?{...cloudData(),createdAt:new Date().toISOString()}:({
   kind:'alvi-command-center-full-backup',version:15,createdAt:new Date().toISOString(),
   leads:read('alvi.leads.v1',[]),transfers:read('alvi.transfers.v1',[]),
   notifications:read('alvi.notifications.v1',[]),overrides:read('alvi.property.overrides.v1',{}),
@@ -26,8 +27,8 @@ const download=(obj)=>{
   const a=document.createElement('a');a.href=url;a.download='ALVI_BACKUP_COMPLETO_'+new Date().toISOString().slice(0,19).replaceAll(':','-')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
 };
 let saveTimer;
-const hosted=import.meta.env.PROD;
-export function AutoBackup({notify,onRestore}){
+
+function LocalBackup({notify,onRestore}){
  const [hours,setHours]=useState(()=>{const n=Number(read(SETTINGS,2));return [1,2,4,6,12,24].includes(n)?n:2});
  const [enabled,setEnabled]=useState(!hosted);
  const [state,setState]=useState({loading:true,available:false,at:null,folder:'',error:''});
@@ -84,3 +85,24 @@ export function AutoBackup({notify,onRestore}){
    <p className="alvi-backup-help">{hosted?'Os dados de trabalho ficam neste navegador, sem sincronização entre dispositivos. Se houver um backup anterior, baixe e restaure antes de ativar as cópias periódicas. No plano gratuito, baixe cópias manuais regularmente.':'As cópias automáticas são feitas enquanto este aplicativo e o servidor estiverem abertos. Alterações também geram uma cópia após 20 segundos. Os arquivos ficam fora do navegador; não são excluídos ao limpar seus dados de navegação. Mantenha uma cópia adicional em um HD externo ou nuvem.'}</p>
  </section>;
 }
+
+function CloudBackup({notify}){
+ const state=useCloud(),[working,setWorking]=useState(false);
+ async function restore(e){
+  const file=e.target.files?.[0];e.target.value='';if(!file)return;
+  setWorking(true);
+  try{
+   if(file.size>12*1024*1024)throw Error('Arquivo muito grande.');
+   const data=validateFullBackup(JSON.parse(await file.text()));
+   if(!confirm('ATENÇÃO: esta restauração substitui todos os dados da equipe na nuvem. Baixe uma cópia antes. Confirma?'))return;
+   await importShared(data);notify?.('Backup restaurado para toda a equipe.');
+  }catch(err){notify?.(err.message,'error')}finally{setWorking(false)}
+ }
+ return <section className="surface alvi-backup-auto">
+  <div className="alvi-backup-heading"><span className="alvi-backup-icon"><ShieldCheck size={20}/></span><div><h2>Dados compartilhados na nuvem</h2><p>Leads, captações, transferências, responsáveis e notificações da equipe.</p></div></div>
+  <p>{state.message}</p>
+  <div className="alvi-backup-actions"><button className="btn btn-outline" onClick={downloadCloud}><Download size={16}/> Baixar cópia completa</button><label className="btn btn-outline alvi-restore">Restaurar cópia para a equipe<input hidden type="file" accept=".json,application/json" disabled={working||state.status!=='saved'} onChange={restore}/></label></div>
+  <p className="alvi-backup-help">Os dados são enviados à nuvem após alterações e atualizados periodicamente. Restaure backups somente quando necessário, pois todos os usuários serão afetados.</p>
+ </section>;
+}
+export function AutoBackup(props){return hosted?<CloudBackup {...props}/>:<LocalBackup {...props}/>;}

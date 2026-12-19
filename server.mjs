@@ -3,6 +3,7 @@ import {createHash,timingSafeEqual,randomUUID} from 'node:crypto';
 import {readFile,stat,mkdir,writeFile,rename,readdir,unlink} from 'node:fs/promises';
 import {resolve,join,sep,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {configured,getShared,writeShared,normalizeSnapshot} from './shared-db.mjs';
 
 const dist=fileURLToPath(new URL('./dist/',import.meta.url));
 const username=process.env.ALVI_USER;
@@ -62,6 +63,30 @@ const server=createServer(async(req,res)=>{
     return json(res,401,{error:'Acesso restrito'});
   }
   try{
+    if(pathname==='/api/shared'){
+      if(!configured)return json(res,503,{error:'Banco de dados não configurado. Defina DATABASE_URL no Render.'});
+      if(req.method==='GET'){
+        const known=new URL(req.url,'http://localhost').searchParams.get('revision');
+        return json(res,200,await getShared(known!==null&&/^\d+$/.test(known)&&Number(known)<=2147483647?Number(known):undefined));
+      }
+      if(req.method!=='PUT')return json(res,405,{error:'Método não permitido'});
+      const allowedOrigin=origin?new URL(origin).origin:'http://'+req.headers.host;
+      if(req.headers.origin!==allowedOrigin)return json(res,403,{error:'Origem não permitida'});
+      if(!(req.headers['content-type']||'').startsWith('application/json'))return json(res,415,{error:'JSON obrigatório'});
+      if(Number(req.headers['content-length'])>maxBytes)return json(res,413,{error:'Limite de 12 MB'});
+      let size=0,parts=[];
+      for await(const chunk of req){size+=chunk.length;if(size>maxBytes)return json(res,413,{error:'Limite de 12 MB'});parts.push(chunk)}
+      let body,data;
+      try{body=JSON.parse(Buffer.concat(parts).toString('utf8'));data=normalizeSnapshot(body.data);
+        if(!Number.isInteger(body.revision)||body.revision<0||body.revision>=2147483647)throw Error('Revisão inválida.');
+      }catch(e){return json(res,400,{error:e.message})}
+      const saved=await writeShared(body.revision,data);
+      return saved?json(res,200,saved):json(res,409,await getShared());
+    }
+    // O ATLAS legado usa localStorage próprio e não faz parte da sincronização.
+    if(pathname==='/atlas-captacoes.html'&&configured){
+      res.writeHead(302,{Location:'/'});return res.end();
+    }
     if(pathname==='/api/alvi-backup'||pathname==='/api/alvi-backup/latest'){
       if(!base)return json(res,503,{ok:false,error:'Backup no servidor desativado. Baixe uma cópia manual.'});
       if(req.method==='GET'){

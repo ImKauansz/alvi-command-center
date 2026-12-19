@@ -1,3 +1,4 @@
+import {hosted,useSharedState} from './sharedClient.js';
 import React,{useMemo,useState,useEffect,useRef} from 'react';
 import {Plus,Download,Upload,FileText,Search,Check, X,Clock3,UsersRound,ClipboardList,AlertTriangle,CheckCircle2,Trash2,Pencil,Layers3,ChevronDown,CalendarDays,Info} from 'lucide-react';
 import seed from './captacoes-inicial.json';
@@ -30,7 +31,7 @@ function PrintReport({rows,brokers,period,agent}){
  const win=window.open('','_blank');if(!win)return false;win.document.open();win.document.write(html);win.document.close();return true;
 }
 export function Captacoes({notify=()=>{}}){
- const [db,setDb]=useState(initial);
+ const [db,setDb]=useSharedState('captacoes',initial);
  const [period,setPeriod]=useState('all');const [agent,setAgent]=useState('all');const [search,setSearch]=useState('');
  const [dialog,setDialog]=useState(null);const [editing,setEditing]=useState(null);
  const [form,setForm]=useState({ref:'',month:thisMonth(),brokerId:'',status:'pending',obs:''});
@@ -39,7 +40,7 @@ export function Captacoes({notify=()=>{}}){
  const [backupPreview,setBackupPreview]=useState(null);
  const [backupError,setBackupError]=useState('');
  const [backupMode,setBackupMode]=useState('merge');
- useEffect(()=>{try{localStorage.setItem(STORAGE,JSON.stringify(db));window.dispatchEvent(new Event('alvi:data-changed'))}catch{notify('Não foi possível salvar as captações no navegador. Exporte um backup.','error')}},[db]);
+ useEffect(()=>{if(hosted)return;try{localStorage.setItem(STORAGE,JSON.stringify(db));window.dispatchEvent(new Event('alvi:data-changed'))}catch{notify('Não foi possível salvar as captações no navegador. Exporte um backup.','error')}},[db]);
  const activeBrokers=useMemo(()=>db.brokers.filter(b=>isActiveBroker(b.name)).sort((a,b)=>ACTIVE_BROKERS.findIndex(n=>n===a.name)-ACTIVE_BROKERS.findIndex(n=>n===b.name)),[db.brokers]);
  const brokerMap=useMemo(()=>Object.fromEntries(db.brokers.map(b=>[b.id,b.name])),[db.brokers]);
  const months=useMemo(()=>[...new Set(db.entries.map(e=>e.month))].sort().reverse(),[db.entries]);
